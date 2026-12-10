@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreceSano · Riesgo de desnutrición crónica infantil</title>
+  <meta name="description" content="Tamizaje del riesgo de desnutrición crónica en menores de 5 años con un modelo XGBoost entrenado con la ENDES 2025.">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor barra-interior">
+      <a class="marca" href="#inicio">
+        <img src="icono.svg" alt="" width="42" height="42">
+        <span><strong>Crece<b>Sano</b></strong><small>Tamizaje infantil · Perú</small></span>
+      </a>
+      <nav class="pestanas" aria-label="Secciones">
+        <a href="#inicio" data-vista="inicio">Inicio</a>
+        <a href="#evaluar" data-vista="evaluar">Evaluar</a>
+        <a href="#varios" data-vista="varios">Varios niños</a>
+        <a href="#modelo" data-vista="modelo">El modelo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INICIO ============ -->
+    <section id="vista-inicio" class="vista">
+      <div class="heroe">
+        <div class="contenedor heroe-interior">
+          <div>
+            <p class="pildora"><span data-icono="chispa"></span> Inteligencia artificial · ENDES 2025</p>
+            <h1>Detecta a tiempo qué niño necesita <em>atención primero</em></h1>
+            <p class="heroe-texto">Responde unas preguntas sencillas sobre el niño, su madre y su casa. En segundos sabrás su riesgo de desnutrición crónica, sin necesidad de medirlo.</p>
+            <div class="heroe-botones">
+              <a class="boton coral grande" href="#evaluar">Evaluar a un niño <span data-icono="derecha"></span></a>
+              <button type="button" class="boton cristal grande" data-ejemplo="alto">Ver un ejemplo</button>
+            </div>
+            <ul class="garantias">
+              <li><span data-icono="reloj"></span> 2 minutos</li>
+              <li><span data-icono="escudo"></span> Tus datos no salen del equipo</li>
+              <li><span data-icono="check"></span> Funciona sin internet</li>
+            </ul>
+          </div>
+          <div class="muestra" aria-hidden="true">
+            <div class="muestra-tarjeta">
+              <p class="muestra-titulo">Así se ve un resultado</p>
+              <svg viewBox="0 0 220 125">
+                <path d="M20 110 A90 90 0 0 1 65 32" stroke="#34d399"/>
+                <path d="M69 30 A90 90 0 0 1 151 30" stroke="#fbbf24"/>
+                <path d="M155 32 A90 90 0 0 1 200 110" stroke="#f87171"/>
+                <g class="muestra-aguja"><line x1="110" y1="110" x2="110" y2="45"/></g>
+                <circle cx="110" cy="110" r="8"/>
+              </svg>
+              <p class="muestra-nivel">Riesgo alto</p>
+              <p class="muestra-nota">Priorizar la visita y medir su talla</p>
+            </div>
+            <div class="burbuja b1"><span data-icono="talla"></span> Talla de la madre</div>
+            <div class="burbuja b2"><span data-icono="peso"></span> Peso al nacer</div>
+            <div class="burbuja b3"><span data-icono="casa"></span> Vivienda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contenedor">
+        <div id="cifras-inicio" class="franja tarjeta"></div>
+
+        <h2 class="titulo-seccion">¿Cómo funciona?</h2>
+        <div class="tres">
+          <article class="tarjeta como"><span class="como-icono" data-icono="editar"></span><b>1</b><h3>Respondes</h3><p>Preguntas simples en 3 pasos. Si no sabes algo, lo dejas vacío.</p></article>
+          <article class="tarjeta como"><span class="como-icono" data-icono="chispa"></span><b>2</b><h3>La IA analiza</h3><p>Un modelo XGBoost compara el caso con miles de niños peruanos.</p></article>
+          <article class="tarjeta como"><span class="como-icono" data-icono="check"></span><b>3</b><h3>Actúas</h3><p>Ves el nivel de riesgo, por qué salió así y qué conviene hacer.</p></article>
+        </div>
+
+        <div class="ejemplos tarjeta">
+          <div><h3>Pruébalo con un caso de ejemplo</h3><p>Se llena solo y te muestra el resultado.</p></div>
+          <div class="botonera">
+            <button type="button" class="boton ejemplo-alto" data-ejemplo="alto">Caso de riesgo alto</button>
+            <button type="button" class="boton ejemplo-bajo" data-ejemplo="bajo">Caso de riesgo bajo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVALUAR UN NIÑO ============ -->
+    <section id="vista-evaluar" class="vista contenedor" hidden>
+      <div id="zona-formulario">
+        <ol id="pasos" class="pasos"></ol>
+        <div class="evaluacion">
+          <form id="formulario" novalidate>
+            <div id="contenido-paso"></div>
+            <p id="aviso" class="aviso" role="alert" hidden></p>
+            <div class="acciones">
+              <button type="button" id="atras" class="boton fantasma">Atrás</button>
+              <button type="submit" id="siguiente" class="boton principal grande">Siguiente</button>
+            </div>
+          </form>
+          <aside id="panel" class="panel tarjeta" aria-live="polite"></aside>
+        </div>
+      </div>
+      <div id="zona-resultado" hidden></div>
+    </section>
+
+    <!-- ============ VARIOS NIÑOS ============ -->
+    <section id="vista-varios" class="vista contenedor" hidden>
+      <div class="encabezado">
+        <h1>Evalúa a <em>muchos niños</em> a la vez</h1>
+        <p class="bajada">Sube una lista y recíbela ordenada de mayor a menor riesgo, para saber a quién visitar primero.</p>
+      </div>
+      <div class="dos-columnas">
+        <div class="tarjeta paso-lote">
+          <span class="numero">1</span>
+          <h2>Descarga la plantilla</h2>
+          <p>Trae las columnas correctas y tres filas de ejemplo. Se abre con Excel.</p>
+          <a class="boton suave" href="/api/plantilla" download><span data-icono="descargar"></span> Descargar plantilla</a>
+          <details>
+            <summary>¿Qué escribo en cada columna?</summary>
+            <div id="guia-columnas"></div>
+          </details>
+        </div>
+        <div class="tarjeta paso-lote">
+          <span class="numero">2</span>
+          <h2>Sube tu archivo</h2>
+          <label id="zona-archivo" class="zona-archivo">
+            <input type="file" id="archivo" accept=".csv,text/csv">
+            <i data-icono="subir"></i>
+            <strong>Arrastra tu archivo CSV aquí</strong>
+            <span>o haz clic para elegirlo</span>
+          </label>
+          <p id="aviso-lote" class="aviso" role="alert" hidden></p>
+        </div>
+      </div>
+      <div id="resultado-lote" hidden></div>
+    </section>
+
+    <!-- ============ SOBRE EL MODELO ============ -->
+    <section id="vista-modelo" class="vista contenedor" hidden>
+      <div class="encabezado">
+        <h1>Qué tan <em>confiable</em> es</h1>
+        <p class="bajada">Con total transparencia: esto es lo que el modelo puede hacer y lo que no.</p>
+      </div>
+      <div id="contenido-modelo"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Herramienta de apoyo para priorizar, no es un diagnóstico.</strong> La desnutrición crónica se confirma midiendo la talla del niño.</p>
+      <p>Proyecto académico · IS-484 Inteligencia Artificial I · UNSCH · Datos públicos de la ENDES 2025 (INEI).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

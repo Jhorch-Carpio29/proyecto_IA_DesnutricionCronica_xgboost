@@ -1,0 +1,5 @@
+# Entorno virtual y archivos que se generan solos
+venv_ia1/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

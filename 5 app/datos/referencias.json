@@ -1,0 +1,43 @@
+{
+  "datos": {
+    "ninos_total": 18023,
+    "ninos_entrenamiento": 14421,
+    "ninos_prueba": 3602
+  },
+  "escenarios": {
+    "C": {
+      "prevalencia": 11.4,
+      "niveles": {
+        "bajo": 4.0,
+        "medio": 12.9,
+        "alto": 36.5
+      },
+      "reparto": {
+        "bajo": 56.5,
+        "medio": 28.5,
+        "alto": 15.0
+      },
+      "auroc": 0.791,
+      "auprc": 0.38,
+      "sensibilidad": 80.3,
+      "precision": 21.1
+    },
+    "D": {
+      "prevalencia": 11.4,
+      "niveles": {
+        "bajo": 4.1,
+        "medio": 15.3,
+        "alto": 36.4
+      },
+      "reparto": {
+        "bajo": 62.9,
+        "medio": 22.2,
+        "alto": 15.0
+      },
+      "auroc": 0.807,
+      "auprc": 0.404,
+      "sensibilidad": 77.4,
+      "precision": 23.8
+    }
+  }
+}
