@@ -1,0 +1,12 @@
+﻿métrica,umbral,valor,IC 95 %,¿depende del umbral?
+AUROC,—,0.8147,0.79-0.84,no
+AUPRC,—,0.4048,0.34-0.47,no
+Brier (menor = mejor),—,0.0834,0.08-0.09,no
+sensibilidad,F1 (0.22),0.4866,0.43-0.54,sí
+especificidad,F1 (0.22),0.8988,0.88-0.91,sí
+precisión,F1 (0.22),0.3824,0.33-0.43,sí
+F1,F1 (0.22),0.4283,0.38-0.47,sí
+sensibilidad,tamizaje (0.09),0.7859,0.74-0.83,sí
+especificidad,tamizaje (0.09),0.6822,0.66-0.70,sí
+precisión,tamizaje (0.09),0.2416,0.21-0.27,sí
+F1,tamizaje (0.09),0.3696,0.34-0.40,sí

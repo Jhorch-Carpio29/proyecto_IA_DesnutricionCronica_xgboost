@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "crecesano",
+      "runtimeExecutable": "venv_ia1/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "servidor.main:app", "--app-dir", "5 app", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}
